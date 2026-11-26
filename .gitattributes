@@ -1,5 +1,6 @@
 .gradle/gradle.properties filter=git-crypt diff=git-crypt
 .aws/credentials filter=git-crypt diff=git-crypt
 .hammerspoon/zoom.json filter=git-crypt diff=git-crypt
+.config/Hammerspoon2/zoom.json filter=git-crypt diff=git-crypt
 *.key filter=git-crypt diff=git-crypt
 *.pem filter=git-crypt diff=git-crypt
