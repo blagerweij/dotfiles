@@ -7,17 +7,13 @@ const use = (name, options = {}) =>
     hs.spoons.use(name, { source: "blagerweij/Spoons2", ref: "main", hotkeys: "default", start: true, ...options })
         .catch(e => console.error(`${name}: ${e.code} ${e.message}`))
 
-// meetings + Azure-AD settings for the Zoom / Calendar spoons (never commit this file)
-const zoom = hs.fs.exists(`${hs.appinfo.configDir}/zoom.json`) ? require("./zoom.json") : {}
-
 use("WindowManagement")
 use("TerminalSwitch")
 use("ScreenManagement")
 use("Spotlight")
 use("Mouse")
 use("TimeMachine", { disable: true })
-use("Zoom", { config: { meetings: zoom.meetings ?? [], microsoft: zoom.microsoft } })
-use("Calendar", { config: { meetings: zoom.meetings ?? [] } })
+use("Calendar", { config: { configFile: "calendar.json" } })
 use("Mute")
 use("Spotify")
 use("Reminder")
