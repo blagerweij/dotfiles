@@ -22,5 +22,7 @@ use("Slack")
 require("./claude-usage") // menu bar: Claude token usage dashboard
 use("Clipboard")
 use("ModifiersBinding", { config: { modifier: "ctrl", presses: 3, action: () => hs.spoons.Mouse.showMouseCircle() }, })
+use("Stats", { disable: true })
 
+hs.ipc.start()
 hs.ui.alert("Hammerspoon loaded").show()

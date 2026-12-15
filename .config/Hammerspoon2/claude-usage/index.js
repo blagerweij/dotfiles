@@ -10,8 +10,16 @@ const limits = () => {
     return { session: w(U.find((x) => x.kind === "session")), weekly: U.filter((x) => x.group === "weekly").map((x) => [x.scope?.model?.display_name ?? "All models", w(x)]) }
 }
 // Claude Code's login token from the Keychain (read with `security`; hs.keychain can't see other apps' items), then the usage endpoint
+// active model = the one on the newest assistant message of the most recently touched Claude Code transcript
+const activeModel = async () => {
+    const r = await hs.task.runAsync("/bin/sh", ["-c", `f=$(ls -t ~/.claude/projects/*/*.jsonl | head -1); tail -c 300000 "$f" | grep -o '"model":"claude-[^"]*"' | tail -1`], {}, null)
+    const id = r.stdout.match(/claude-([a-z]+)-([\d-]+?)(-\d{8})?"/)
+    return id ? `${id[1][0].toUpperCase()}${id[1].slice(1)} ${id[2].replace(/-/g, ".")}` : null
+}
 const refresh = async () => {
     try {
+        const m = await activeModel().catch(() => null)
+        item.setTooltip(m ? `Claude plan usage - active model: ${m}` : "Claude plan usage")
         const k = await hs.task.runAsync("/usr/bin/security", ["find-generic-password", "-s", "Claude Code-credentials", "-w"], {}, null)
         const token = JSON.parse(k.stdout).claudeAiOauth.accessToken
         const r = await hs.http.get("https://api.anthropic.com/api/oauth/usage", { Authorization: `Bearer ${token}`, "anthropic-beta": "oauth-2025-04-20" })
